@@ -1,0 +1,169 @@
+/* Global styles */
+
+* {
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 25px;
+}
+
+/* Layout styles */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.brand-left,
+.brand-right {
+  font-family: "Allura", cursive;
+  font-size: 100px;
+  opacity: 0.5;
+}
+
+.brand-left {
+  padding-right: 7px;
+}
+
+/* Form styles */
+
+#form {
+  width: 350px;
+  padding: 10px 20px;
+  background: white;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid gray;
+  outline: none;
+  padding: 5px 0;
+  margin-bottom: 25px;
+}
+
+i {
+  margin-right: 8px;
+}
+
+/* Button styles */
+
+button:not(.toggle-button, .toggle-password-visibility) {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Password field styles */
+
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  width: 100%;
+}
+
+.password-field i {
+  position: absolute;
+  right: 3px;
+  top: 40%;
+  transform: translateY(-95%);
+  cursor: pointer;
+}
+
+.toggle-password-visibility {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* Toggle button styles */
+
+.toggle {
+  display: block;
+  align-self: flex-end;
+  margin: 10px;
+}
+
+.toggle-button {
+  color: black;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.toggle-button i {
+  font-size: 20px;
+}
+
+/* text alignment styles */
+
+#forgot-password-p {
+  text-align: right;
+  font-size: 14px;
+}
+
+#register-login-p {
+  text-align: center;
+}
+
+/* Dark theme styles */
+
+.dark-theme {
+  background: linear-gradient(to right, #0f172a, #3b0764);
+}
+
+.dark-theme h1 {
+  color: #f8fafc;
+}
+
+.dark-theme * {
+  color: #cbd5e1;
+}
+
+.dark-theme #form {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.dark-theme input,
+.dark-theme select {
+  background-color: #1e293b;
+  color: #e2e8f0;
+}
+
+.dark-theme button:not(.toggle-button, .toggle-password-visibility) {
+  background: linear-gradient(135deg, #0f172a, #3b0764);
+}
+
+.dark-theme a {
+  color: #a855f7;
+}

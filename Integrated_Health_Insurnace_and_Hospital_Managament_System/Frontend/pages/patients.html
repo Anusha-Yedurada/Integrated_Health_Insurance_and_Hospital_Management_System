@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patients</title>
+
+    <!-- Favicon and CSS -->
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+    <link rel="stylesheet" href="../css/modules.css" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Toast -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <header class="main-header">
+      <div class="head">
+        <!-- Logo -->
+        <div>
+          <img
+            src="../assets/images/logo.png"
+            width="70px"
+            height="70px"
+            alt="Hello"
+          />
+        </div>
+
+        <!-- Title -->
+        <div class="logo-sec">
+          <h1>MediFlow</h1>
+          <p class="tagline">Simplifying Healthcare Management</p>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="toggle">
+          <button class="toggle-button" onclick="toggleTheme()">
+            <i id="theme-icon" class="bi bi-moon-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="home.html" id="nav-home"
+              ><i class="bi bi-house"></i> Home</a
+            >
+          </li>
+          <li>
+            <a href="patients.html" id="nav-patients" class="active"
+              ><i class="bi bi-people"></i> Patients</a
+            >
+          </li>
+          <li>
+            <a href="doctors.html" id="nav-doctors"
+              ><i class="bi bi-person-badge"></i> Doctors</a
+            >
+          </li>
+          <li>
+            <a href="admissions.html" id="nav-admissions"
+              ><i class="bi bi-hospital"></i> Admissions</a
+            >
+          </li>
+          <li>
+            <a href="treatments.html" id="nav-treatments"
+              ><i class="bi bi-capsule"></i> Treatments</a
+            >
+          </li>
+          <li>
+            <a href="billing.html" id="nav-billing"
+              ><i class="bi bi-credit-card"></i> Billing</a
+            >
+          </li>
+          <li>
+            <a href="insurance_claims.html" id="nav-insurance"
+              ><i class="bi bi-file-text"></i> Insurance Claims</a
+            >
+          </li>
+          <li>
+            <a href="profile.html" id="nav-profile"
+              ><i class="bi bi-person-circle"></i> Profile</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- Patient page -->
+      <section class="patient-page">
+        <!-- Section header - patient page intro -->
+        <header class="page-top">
+          <h2>Patient Management</h2>
+          <p>
+            Manage patient records, search details, and update patient
+            information.
+          </p>
+        </header>
+
+        <!-- Stats section -->
+        <section class="patient-stats">
+          <article class="stat-card">
+            <h3>Total Patients</h3>
+            <p id="totalPatients">0</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Male</h3>
+            <p id="malePatients">0</p>
+          </article>
+
+          <article class="stat-card">
+            <h3>Female</h3>
+            <p id="femalePatients">0</p>
+          </article>
+        </section>
+
+        <!-- Toolbar section -->
+        <section class="toolbar">
+          <input
+            type="text"
+            id="searchPatient"
+            placeholder="Search by Patient ID or Name"
+          />
+
+          <select id="filterGender">
+            <option value="">All Genders</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+
+          <select id="filterBlood">
+            <option value="">All Blood Groups</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+          </select>
+
+          <button class="btn-2" id="openModal">
+            <i class="bi bi-plus-circle"></i> Add Patient
+          </button>
+        </section>
+
+        <!-- Table section-->
+        <section class="table-section">
+          <div class="patient-records">
+            <table class="patient">
+              <thead>
+                <tr>
+                  <th>Patient ID</th>
+                  <th>Name</th>
+                  <th>DOB</th>
+                  <th>Gender</th>
+                  <th>Blood Group</th>
+                  <th>Phone Number</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="patientTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- Modal section -->
+      <section class="modal" id="patientModal">
+        <div class="modal-content">
+          <!-- Modal Header -->
+          <header class="modal-header">
+            <h2 id="modalTitle">Add Patient</h2>
+            <span class="close-btn" id="closeModal">&times;</span>
+          </header>
+
+          <!-- Modal form -->
+          <form id="patientForm" class="patient-form">
+            <input type="hidden" id="editIndex" />
+
+            <label for="patientName">Name *</label>
+            <input id="patientName" type="text" required />
+
+            <label for="patientDob">DOB *</label>
+            <input id="patientDob" type="date" required />
+
+            <label for="patientGender">Gender *</label>
+            <select id="patientGender" required>
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+
+            <label for="patientBlood">Blood Group *</label>
+            <select id="patientBlood" required>
+              <option value="">Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+
+            <label for="patientPhone">Phone Number *</label>
+            <input id="patientPhone" type="tel" pattern="[0-9]{10}" required />
+
+            <div class="add-btn">
+              <button type="submit" class="btn-1">Save Patient</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Internal Hospital Management Portal</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="../js/patients.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

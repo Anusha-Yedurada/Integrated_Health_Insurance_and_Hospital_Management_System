@@ -1,0 +1,812 @@
+/* Global styles */
+
+body {
+  min-height: 100vh;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+
+figure {
+  margin: 0;
+}
+
+main {
+  flex: 1;
+  padding: 5px;
+  background: #f1efef;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background: #f7f7f7;
+}
+
+/* Layout styles (header, nav, footer) */
+
+.main-header {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  justify-content: flex-end;
+}
+
+footer {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+}
+
+.logo-sec {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-sec h1 {
+  margin-bottom: 0px;
+  line-height: 0.2;
+}
+
+.tagline {
+  color: rgb(22, 21, 21);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  margin: 5px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links a {
+  display: none;
+}
+
+.nav-links li {
+  display: inline;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  margin-left: 20px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a.active {
+  border-bottom: 3px solid rgb(81, 78, 78);
+}
+
+nav a:hover {
+  color: #ffd369;
+}
+
+/* Component styles */
+
+label {
+  display: inline-block;
+  width: 100px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+select {
+  width: 170px;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+
+.gender-options {
+  margin-left: 35px;
+}
+
+.add-btn {
+  text-align: center;
+}
+
+.btn-1 {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover:not(.toggle-button) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  margin: 2px;
+}
+
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Modal Form styles */
+
+.patient-form,
+.doctor-form,
+.admission-form,
+.treatment-form,
+.insurance-form {
+  width: 100%;
+  padding: 0;
+  background: white;
+  border-radius: 10px;
+}
+
+.patient-form label,
+.doctor-form label,
+.admission-form label,
+.treatment-form label,
+.insurance-form label {
+  display: block;
+  width: auto;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.patient-form input,
+.patient-form select,
+.doctor-form input,
+.doctor-form select,
+.admission-form input,
+.admission-form select,
+.treatment-form input,
+.treatment-form select,
+.insurance-form input,
+.insurance-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.patient-records,
+.doctor-records,
+.admission-records,
+.treatment-records,
+.insurance-records {
+  max-height: 300px;
+  overflow-y: auto;
+  margin-top: 10px;
+}
+
+/* Common page styles  */
+
+.patient-page,
+.doctor-page,
+.admission-page,
+.treatment-page,
+.insurance-page {
+  padding: 15px;
+}
+
+.page-top h2 {
+  margin-bottom: 5px;
+}
+
+.page-top p {
+  margin-top: 0;
+  color: #555;
+}
+
+/* Stats styles */
+
+.patient-stats,
+.admission-stats,
+.treatment-stats,
+.insurance-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.doctor-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.insurance-stats1 {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.stat-card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+  color: #333;
+}
+
+/* Toolbar styles */
+
+.toolbar {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button {
+  height: 48px;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.toolbar input {
+  width: 360px;
+  padding: 0 14px;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+
+.toolbar select {
+  width: 200px;
+  padding: 0 14px;
+  border: 1px solid #bbb;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  background: white;
+}
+
+.toolbar .btn-2 {
+  width: 180px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
+}
+
+/* Table section styles */
+
+.table-section {
+  background: white;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.patient-records,
+.insurance-records {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.doctor-records {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.admission-records,
+.treatment-records {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Modal styles */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow-y: auto;
+  padding-top: 30px;
+  align-items: flex-start;
+}
+
+.modal-content {
+  background: white;
+  width: 420px;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.close-btn {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Toggle theme styles */
+
+.toggle {
+  margin-left: auto;
+}
+
+.toggle-button {
+  border: none;
+  background: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.toggle-button i {
+  font-size: 20px;
+}
+
+/* ===========================
+     Module specific styles
+   =========================== */
+
+/* Doctor module specific styles */
+
+.doctor-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.doctor-info {
+  padding: 15px;
+}
+
+.doctor-card {
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  align-items: center;
+}
+
+.doctor-card h3 {
+  margin-bottom: 10px;
+}
+
+.doctor-card p {
+  margin: 5px 0;
+}
+
+.doctor-img {
+  width: 100%;
+  height: 190px;
+}
+
+.doctor-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Admission module specific styles*/
+
+.admission-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.admission-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.admission-top h3 {
+  margin: 0;
+}
+
+.admission-body {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.admission-body p {
+  margin: 5px 0;
+}
+
+.admission-card {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  border-left: 6px solid #4facfe;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.admission-card:hover {
+  transform: translateY(-3px);
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+.bg-success {
+  background-color: #198754;
+  color: white;
+}
+
+.bg-warning {
+  background-color: #ffc107;
+  color: black;
+}
+
+/* Treatment module specific styles */
+
+.treatment-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  align-items: start;
+}
+
+.treatment-header {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  font-weight: 500;
+}
+
+.treatment-body {
+  margin-top: 8px;
+  margin-left: 10px;
+  display: none;
+  color: #555;
+}
+
+.treatment-card {
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid #989797;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.treatment-card.active .treatment-body {
+  display: block;
+}
+
+.treatment-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.arrow {
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* Insurnace module specific styles */
+
+/* Tab styles */
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.tab {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #e5e7eb;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Insurance module - companies tab styles */
+
+.carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.company-container {
+  display: flex;
+  overflow: hidden;
+  gap: 20px;
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.company-card {
+  flex: 0 0 calc((100% - 150px) / 3); /* exactly 3 cards */
+  background: white;
+  padding: 18px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.company-card:hover {
+  transform: translateY(-5px);
+}
+
+.company-card h3 {
+  margin-bottom: 10px;
+}
+
+.company-card p {
+  margin: 6px 0;
+  color: #555;
+}
+
+.company-card i {
+  margin-right: 6px;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.scroll-btn.left {
+  left: -10px;
+}
+
+.scroll-btn.right {
+  right: -10px;
+}
+
+/* Dark theme  styles */
+
+.dark-theme .main-header {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+  color: #f8fafc;
+}
+
+.dark-theme .tagline {
+  color: #cbd5e1;
+}
+
+.dark-theme nav {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme nav a {
+  color: #f8fafc;
+}
+
+.dark-theme footer {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+  color: #f8fafc;
+}
+
+.dark-theme main {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.dark-theme nav a.active {
+  border-bottom: 3px solid #cbd5e1;
+}
+
+.dark-theme nav a:hover {
+  color: #ffd369;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3 {
+  color: #f8fafc;
+}
+
+.dark-theme .table-section {
+  background: #1e293b;
+  border: 1px solid gray;
+}
+
+.dark-theme table {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark-theme th {
+  background: #0f172a;
+  color: white;
+}
+
+.dark-theme .toggle-button i {
+  color: white;
+}
+
+.dark-theme .action-btn {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme .patient-form,
+.dark-theme .doctor-form,
+.dark-theme .admission-form,
+.dark-theme .treatment-form,
+.dark-theme .insurance-form {
+  background: #1e293b;
+}
+
+.dark-theme input[type="text"],
+.dark-theme input[type="date"],
+.dark-theme input[type="tel"],
+.dark-theme input[type="email"],
+.dark-theme input[type="number"],
+.dark-theme select {
+  background-color: #1e293b;
+}
+
+.dark-theme .patient-form label,
+.dark-theme .doctor-form label,
+.dark-theme .admission-form label,
+.dark-theme .treatment-form label,
+.dark-theme .insurance-form label {
+  color: #cbd5e1;
+}
+
+.dark-theme .patient-form input,
+.dark-theme .patient-form select,
+.dark-theme .doctor-form input,
+.dark-theme .doctor-form select,
+.dark-theme .admission-form input,
+.dark-theme .admission-form select,
+.dark-theme .treatment-form input,
+.dark-theme .treatment-form select,
+.dark-theme .insurance-form input,
+.dark-theme .insurance-form select {
+  color: white;
+}
+
+.dark-theme p,
+.dark-theme .stat-card p {
+  color: #cbd5e1;
+}
+
+.dark-theme .stat-card {
+  background: #1e293b;
+  border: 1px solid gray;
+}
+
+.dark-theme .toolbar input {
+  color: white;
+}
+
+.dark-theme .toolbar select {
+  color: white;
+}
+
+.dark-theme .toolbar .btn-2,
+.dark-theme .btn-1 {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme .modal-content {
+  background: #1e293b;
+}
+
+.dark-theme .modal-header {
+  color: #f8fafc;
+}
+
+.dark-theme .doctor-card {
+  background: #1e293b;
+}
+
+.dark-theme .admission-card {
+  background: #1e293b;
+}
+
+.dark-theme .treatment-card {
+  background: #1e293b;
+}
+
+.dark-theme .company-card {
+  background: #1e293b;
+}

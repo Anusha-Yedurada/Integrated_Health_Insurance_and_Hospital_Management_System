@@ -1,0 +1,298 @@
+/* Global styles */
+
+body {
+  min-height: 100vh;
+  width: auto;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+
+main {
+  flex: 1;
+  padding: 15px;
+  background: #f1efef;
+}
+
+figure {
+  margin: 0;
+}
+
+/* Layout styles (header, nav, footer */
+
+header {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+footer {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+}
+
+.logo-sec {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-sec h1 {
+  margin-bottom: 0;
+  line-height: 0.2;
+}
+
+.tagline {
+  color: rgb(22, 21, 21);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  margin: 5px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links li {
+  display: inline;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  margin-left: 20px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a.active {
+  border-bottom: 3px solid rgb(86, 79, 79);
+}
+
+nav a:hover {
+  color: #ffd369;
+}
+
+/* Component styles */
+
+.features {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.box {
+  border: 1px solid gray;
+  padding: 20px;
+  width: 250px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+button:not(.toggle-button) {
+  width: 200px;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover:not(.toggle-button) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Profile page specific styles */
+
+#user-details {
+  display: flex;
+  background-color: white;
+  border-radius: 20px;
+  gap: 50px;
+  padding: 10px;
+  align-items: center;
+  margin: 0 auto;
+  width: 1050px;
+}
+
+#cards {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.card-1 {
+  background-color: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin: 20px;
+  width: 400px;
+  text-align: center;
+  margin: 0 auto;
+  transition: 0.3s;
+}
+
+.card-1:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+#profile-img {
+  width: 25%;
+  text-align: center;
+  position: relative;
+  width: fit-content;
+  margin: 0;
+}
+
+#profileImg {
+  border-radius: 50%;
+  height: 200px;
+  width: 200px;
+  object-fit: cover;
+}
+
+#edit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  font-size: 20px;
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+
+#imgUpload {
+  display: none;
+}
+
+#details {
+  width: 65%;
+  padding-left: 20px;
+}
+
+#details p {
+  font-size: 20px;
+  margin: 22px 0;
+  color: #333;
+}
+
+#details strong {
+  display: inline-block;
+  width: 180px;
+  color: #111;
+}
+
+#details span {
+  color: #444;
+}
+
+/* Toggle button styles */
+
+.toggle {
+  margin-left: auto;
+}
+
+.toggle-button {
+  border: none;
+  background: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.toggle-button i {
+  font-size: 20px;
+}
+
+/* Dark theme styles */
+
+.dark-theme header {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+  color: #f8fafc;
+}
+
+.dark-theme .tagline {
+  color: #cbd5e1;
+}
+
+.dark-theme nav {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme nav a {
+  color: #f8fafc;
+}
+
+.dark-theme nav a.active {
+  border-bottom: 3px solid #cbd5e1;
+}
+
+.dark-theme footer {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+  color: #f8fafc;
+}
+
+.dark-theme main {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.dark-theme .box,
+.dark-theme .card-1,
+.dark-theme #user-details {
+  background: #1e293b;
+  border: 1px solid gray;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3 {
+  color: #f8fafc;
+}
+
+.dark-theme #details strong {
+  color: #f8fafc;
+}
+
+.dark-theme #details span {
+  color: #cbd5e1;
+}
+
+.dark-theme button:not(.toggle-button) {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme .toggle-button i {
+  color: white;
+}
+
+.dark-theme #edit-icon {
+  color: black;
+}

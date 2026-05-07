@@ -1,0 +1,280 @@
+/* Global styles */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+}
+
+main {
+  flex: 1;
+  padding: 5px;
+  background: #f1efef;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+tbody td,
+th {
+  padding: 8px;
+  border: 1px solid black;
+}
+
+/* Layout styles (header, footer, nav) */
+
+.main-header {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+}
+
+footer {
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+}
+
+.logo-sec {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo-sec h1 {
+  margin-bottom: 0;
+  line-height: 0.2;
+}
+
+.tagline {
+  color: rgb(22, 21, 21);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  margin: 5px;
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links li {
+  display: inline;
+}
+
+nav a {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+  margin-left: 20px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+nav a.active {
+  border-bottom: 3px solid rgb(86, 79, 79);
+}
+
+nav a:hover {
+  color: #ffd369;
+}
+
+/* Component styles */
+
+button:not(.toggle-button) {
+  padding: 5px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(to right, #4facfe, #c471f5);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  width: 120px;
+}
+
+.btn-2 {
+  width: 200px;
+}
+
+button:hover:not(.toggle-button) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+input {
+  height: 20px;
+  border: 2px solid gray;
+}
+
+hr {
+  border: none;
+  border-top: 3px dashed rgb(87, 84, 84);
+}
+
+/* Billing page feature specific styles */
+
+.billing-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bill form */
+
+.bill {
+  background-color: white;
+  border-radius: 15px;
+  margin: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.bill1 {
+  display: flex;
+  justify-content: center;
+}
+
+.bill1 div {
+  padding: 0 20px;
+}
+
+.bill1 input {
+  height: 25px;
+  border-radius: 5px;
+  padding: 0 14px;
+}
+
+/* Bill summary */
+
+.bill-summary {
+  background-color: white;
+  border-radius: 15px;
+  margin: 10px;
+  padding: 15px;
+}
+
+/* Bill records */
+
+.bill-records {
+  background-color: white;
+  border-radius: 15px;
+  margin: 10px;
+  padding: 15px;
+  text-align: center;
+}
+
+.bill-records input {
+  border-radius: 5px;
+  padding: 0 14px;
+  height: 35px;
+}
+
+.bill-table {
+  display: flex;
+  justify-content: space-around;
+}
+
+.srch-bar1 {
+  width: 400px;
+}
+
+/* Buttons row style in bill summary  */
+
+.bt {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+/* Toggle button styles */
+
+.toggle {
+  margin-left: auto;
+}
+
+.toggle-button {
+  border: none;
+  background: none;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.toggle-button i {
+  font-size: 20px;
+}
+
+/* Dark theme styles */
+
+.dark-theme .main-header {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme .tagline {
+  color: #cbd5e1;
+}
+
+.dark-theme nav {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme nav a {
+  color: #f8fafc;
+}
+
+.dark-theme nav a.active {
+  border-bottom: 3px solid #cbd5e1;
+}
+
+.dark-theme footer {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+  color: #f8fafc;
+}
+
+.dark-theme main {
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3 {
+  color: #f8fafc;
+}
+
+.dark-theme .bill,
+.dark-theme .bill-summary,
+.dark-theme .bill-records {
+  background-color: #1e293b;
+  border: 1px solid gray;
+}
+
+.dark-theme table {
+  background: #0f172a;
+  color: white;
+}
+
+.dark-theme th,
+.dark-theme tbody td {
+  border: 1px solid rgb(237, 227, 227);
+}
+
+.dark-theme button:not(.toggle-button) {
+  background: linear-gradient(to right, #3a4e7e, #5d2788);
+}
+
+.dark-theme input {
+  color: white;
+  background-color: #0f172a;
+}
+
+.dark-theme i {
+  color: white;
+}

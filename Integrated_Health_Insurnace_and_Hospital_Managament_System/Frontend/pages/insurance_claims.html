@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Insurance Claims</title>
+
+    <!-- Favicon and CSS -->
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+    <link rel="stylesheet" href="../css/modules.css" />
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+
+    <!-- Toast -->
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="main-header">
+      <div class="head">
+        <!-- Logo -->
+        <div>
+          <img
+            src="../assets/images/logo.png"
+            width="70"
+            height="70"
+            alt="Logo"
+          />
+        </div>
+
+        <!-- Title -->
+        <div class="logo-sec">
+          <h1>MediFlow</h1>
+          <p class="tagline">Simplifying Healthcare Management</p>
+        </div>
+
+        <!-- Toggle theme -->
+        <div class="toggle">
+          <button class="toggle-button" onclick="toggleTheme()">
+            <i id="theme-icon" class="bi bi-moon-fill"></i>;
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li>
+            <a href="home.html" id="nav-home"
+              ><i class="bi bi-house"></i> Home</a
+            >
+          </li>
+          <li>
+            <a href="patients.html" id="nav-patients"
+              ><i class="bi bi-people"></i> Patients</a
+            >
+          </li>
+          <li>
+            <a href="doctors.html" id="nav-doctors"
+              ><i class="bi bi-person-badge"></i> Doctors</a
+            >
+          </li>
+          <li>
+            <a href="admissions.html" id="nav-admissions"
+              ><i class="bi bi-hospital"></i> Admissions</a
+            >
+          </li>
+          <li>
+            <a href="treatments.html" id="nav-treatments"
+              ><i class="bi bi-capsule"></i> Treatments</a
+            >
+          </li>
+          <li>
+            <a href="billing.html" id="nav-billing"
+              ><i class="bi bi-credit-card"></i> Billing</a
+            >
+          </li>
+          <li>
+            <a href="insurance_claims.html" id="nav-insurance" class="active"
+              ><i class="bi bi-file-text"></i> Insurance Claims</a
+            >
+          </li>
+          <li>
+            <a href="profile.html" id="nav-profile"
+              ><i class="bi bi-person-circle"></i> Profile</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Main content -->
+    <main>
+      <!-- Tabs section -->
+      <section class="tabs">
+        <button class="tab active" data-tab="companies">Companies</button>
+        <button class="tab" data-tab="policies">Policies</button>
+        <button class="tab" data-tab="claims">Claims</button>
+      </section>
+
+      <!-- Insurance Companies section-->
+      <section class="tab-content active" id="companies">
+        <section class="insurance-page">
+          <!-- Section header -->
+          <header class="page-top">
+            <h2>Insurance Company Management</h2>
+            <p>
+              Manage insurance company records, search details, and update data.
+            </p>
+          </header>
+
+          <!-- Stats section -->
+          <section class="insurance-stats1">
+            <article class="stat-card">
+              <h3>Total Companies</h3>
+              <p id="insuranceCompanyCount">0</p>
+            </article>
+          </section>
+
+          <!-- Toolbar section -->
+          <section class="toolbar">
+            <input
+              id="insuranceCompanySearch"
+              type="text"
+              placeholder="Search by Company ID or Company Name"
+            />
+            <button class="btn-2" id="addInsuranceCompanyBtn">
+              <i class="bi bi-plus-circle"></i> Add Company
+            </button>
+          </section>
+
+          <!-- Insurance Company records -->
+          <section class="carousel-wrapper">
+            <button class="scroll-btn left" id="scrollLeft">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+
+            <div class="company-container" id="insuranceCompanyContainer"></div>
+
+            <button class="scroll-btn right" id="scrollRight">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </section>
+        </section>
+      </section>
+
+      <!-- Policies section-->
+      <section class="tab-content" id="policies">
+        <section class="insurance-page">
+          <!-- Section header -->
+          <header class="page-top">
+            <h2>Policy Management</h2>
+            <p>
+              Manage policies and validate patient and insurance company data.
+            </p>
+          </header>
+
+          <!-- Stats section -->
+          <section class="insurance-stats">
+            <article class="stat-card">
+              <h3>Total Policies</h3>
+              <p id="policyCount">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Active Policies</h3>
+              <p id="activePolicyCount">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Expired Policies</h3>
+              <p id="expiredPolicyCount">0</p>
+            </article>
+          </section>
+
+          <!-- Toolbar section -->
+          <section class="toolbar">
+            <input
+              id="policySearch"
+              type="text"
+              placeholder="Search by Policy ID, Patient ID or Company ID"
+            />
+            <button class="btn-2" id="addPolicyBtn">
+              <i class="bi bi-plus-circle"></i> Add Policy
+            </button>
+          </section>
+
+          <!-- Policy records -->
+          <section class="table-section">
+            <div class="insurance-records">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Policy ID</th>
+                    <th>Patient ID</th>
+                    <th>Company ID</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Status</th>
+                    <th>Coverage Amount</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="policyTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <!-- Claims section -->
+      <section class="tab-content" id="claims">
+        <section class="insurance-page">
+          <!-- Section header -->
+          <header class="page-top">
+            <h2>Claim Management</h2>
+            <p>Manage claim records and verify bill and policy information.</p>
+          </header>
+
+          <!-- Stats section -->
+          <section class="insurance-stats">
+            <article class="stat-card">
+              <h3>Total Claims</h3>
+              <p id="claimCount">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Approved Claims</h3>
+              <p id="approvedClaimCount">0</p>
+            </article>
+            <article class="stat-card">
+              <h3>Pending Claims</h3>
+              <p id="pendingClaimCount">0</p>
+            </article>
+          </section>
+
+          <!-- Toolbar section -->
+          <section class="toolbar">
+            <input
+              id="claimSearch"
+              type="text"
+              placeholder="Search by Claim ID, Bill ID or Policy ID"
+            />
+            <button class="btn-2" id="addClaimBtn">
+              <i class="bi bi-plus-circle"></i> Raise Claim
+            </button>
+          </section>
+
+          <!-- Claim records -->
+          <section class="table-section">
+            <div class="insurance-records">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Claim ID</th>
+                    <th>Bill ID</th>
+                    <th>Policy ID</th>
+                    <th>Claim Date</th>
+                    <th>Claim Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="claimTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <!-- Company Modal -->
+      <div class="modal" id="insuranceCompanyModal">
+        <div class="modal-content">
+          <!-- Modal header -->
+          <header class="modal-header">
+            <h2 id="insuranceCompanyModalTitle">Add Insurance Company</h2>
+            <span class="close-btn" id="closeInsuranceCompanyModal"
+              >&times;</span
+            >
+          </header>
+
+          <!-- Modal form -->
+          <form id="insuranceCompanyForm" class="insurance-form">
+            <input type="hidden" id="insuranceCompanyEditIndex" />
+
+            <label for="insuranceCompanyName">Company Name *</label>
+            <input
+              type="text"
+              id="insuranceCompanyName"
+              placeholder="Enter company name"
+              required
+            />
+
+            <label for="insuranceCompanyAddress">Address *</label>
+            <input
+              type="text"
+              id="insuranceCompanyAddress"
+              placeholder="Enter company address"
+              required
+            />
+
+            <label for="insuranceCompanyEmail">Email *</label>
+            <input
+              type="email"
+              id="insuranceCompanyEmail"
+              placeholder="Enter company email"
+              required
+            />
+
+            <label for="insuranceCompanyPhone">Phone *</label>
+            <input
+              type="tel"
+              id="insuranceCompanyPhone"
+              pattern="[0-9]{10}"
+              placeholder="Enter company phone number"
+              required
+            />
+
+            <div class="add-btn">
+              <button type="submit" class="btn-1">Save Company</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Policy Modal -->
+      <div class="modal" id="policyModal">
+        <div class="modal-content">
+          <!-- Modal header -->
+          <header class="modal-header">
+            <h2 id="policyModalTitle">Add Policy</h2>
+            <span class="close-btn" id="closePolicyModal">&times;</span>
+          </header>
+
+          <!-- Modal form -->
+          <form id="policyForm" class="insurance-form">
+            <input type="hidden" id="policyEditIndex" />
+
+            <label for="policyPatientId">Patient ID *</label>
+            <input
+              type="text"
+              id="policyPatientId"
+              placeholder="Enter patient ID"
+              title="Patient ID must be like PAT001"
+              required
+            />
+
+            <label for="policyCompanyId">Company ID *</label>
+            <input
+              type="text"
+              id="policyCompanyId"
+              placeholder="Enter company ID"
+              title="Company ID must be like INS001"
+              required
+            />
+
+            <label for="policyStartDate">Start Date *</label>
+            <input type="date" id="policyStartDate" required />
+
+            <label for="policyEndDate">End Date *</label>
+            <input type="date" id="policyEndDate" required />
+
+            <label for="policyStatus">Status *</label>
+            <select id="policyStatus" required>
+              <option value="">Select Status</option>
+              <option value="active">active</option>
+              <option value="expired">expired</option>
+            </select>
+
+            <label for="policyCoverageAmount">Coverage Amount *</label>
+            <input
+              type="number"
+              id="policyCoverageAmount"
+              min="1"
+              placeholder="Enter coverage amount"
+              required
+            />
+
+            <div class="add-btn">
+              <button type="submit" class="btn-1">Save Policy</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Claim Modal -->
+      <div class="modal" id="claimModal">
+        <div class="modal-content">
+          <!-- Modal header -->
+          <header class="modal-header">
+            <h2 id="claimModalTitle">Raise Claim</h2>
+            <span class="close-btn" id="closeClaimModal">&times;</span>
+          </header>
+
+          <!-- Modal form -->
+          <form id="claimForm" class="insurance-form">
+            <input type="hidden" id="claimEditIndex" />
+
+            <label for="claimBillId">Bill ID *</label>
+            <input
+              type="text"
+              id="claimBillId"
+              placeholder="Enter bill ID"
+              title="Bill ID must be like B001"
+              required
+            />
+
+            <label for="claimPolicyId">Policy ID *</label>
+            <input
+              type="text"
+              id="claimPolicyId"
+              placeholder="Enter policy ID"
+              title="Policy ID must be like POL001"
+              required
+            />
+
+            <label for="claimAmount">Claim Amount *</label>
+            <input
+              type="number"
+              id="claimAmount"
+              min="1"
+              placeholder="Enter claim amount"
+              required
+            />
+
+            <div class="add-btn">
+              <button type="submit" class="btn-1">Save Claim</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Internal Hospital Management Portal</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="../js/insurance_claims.js"></script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
